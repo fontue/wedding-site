@@ -55,14 +55,36 @@ if (isTelegramWebView()) {
   let lockedWidth = window.innerWidth;
   let orientationTimer;
 
+  const readLargeViewportHeight = () => {
+    if (!window.CSS?.supports?.('height', '100lvh')) return 0;
+
+    const probe = document.createElement('div');
+    probe.style.cssText = [
+      'position:fixed',
+      'inset:0 auto auto 0',
+      'width:0',
+      'height:100lvh',
+      'visibility:hidden',
+      'pointer-events:none',
+    ].join(';');
+    root.appendChild(probe);
+
+    const height = probe.getBoundingClientRect().height;
+    probe.remove();
+
+    return height;
+  };
+
   const readStableHeight = () => {
     const telegramStableHeight = Number(telegramWebApp?.viewportStableHeight);
+    const candidates = [
+      telegramStableHeight,
+      readLargeViewportHeight(),
+      document.documentElement.clientHeight,
+      window.innerHeight,
+    ].filter((height) => Number.isFinite(height) && height > 0);
 
-    if (Number.isFinite(telegramStableHeight) && telegramStableHeight > 0) {
-      return telegramStableHeight;
-    }
-
-    return document.documentElement.clientHeight || window.innerHeight;
+    return Math.max(...candidates);
   };
 
   const lockTelegramHeight = () => {
