@@ -3,26 +3,93 @@ import { createRoot } from 'react-dom/client';
 import './App.css';
 import App from './App.jsx';
 
+const TELEGRAM_SESSION_KEY = 'wedding-site:telegram-webview';
+
+const wasTelegramDetectedInSession = () => {
+  try {
+    return sessionStorage.getItem(TELEGRAM_SESSION_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
+
+const rememberTelegramSession = () => {
+  try {
+    sessionStorage.setItem(TELEGRAM_SESSION_KEY, '1');
+  } catch {
+    // Storage can be unavailable in privacy-restricted WebViews.
+  }
+};
+
+const hasTelegramReferrer = () => {
+  if (!document.referrer) return false;
+
+  try {
+    const hostname = new URL(document.referrer).hostname;
+    return hostname === 't.me' || hostname.endsWith('.t.me') || hostname === 'telegram.me';
+  } catch {
+    return false;
+  }
+};
+
 const isTelegramWebView = () => {
   const params = new URLSearchParams(window.location.search);
+  const hasTelegramParam =
+    params.get('tg') === '1' ||
+    params.get('telegram') === '1' ||
+    [...params.keys()].some((key) => key.startsWith('tgWebApp'));
+  const wasDetectedInSession = wasTelegramDetectedInSession();
 
   return (
-    /Telegram/i.test(navigator.userAgent) ||
+    hasTelegramParam ||
+    wasDetectedInSession ||
+    /Telegram|TelegramBot|Telegram-Android|TDesktop/i.test(navigator.userAgent) ||
     Boolean(window.Telegram?.WebApp) ||
-    [...params.keys()].some((key) => key.startsWith('tgWebApp'))
+    hasTelegramReferrer()
   );
 };
 
 if (isTelegramWebView()) {
-  const setTelegramHeight = () => {
-    document.documentElement.style.setProperty('--app-height', `${window.innerHeight}px`);
+  const root = document.documentElement;
+  const telegramWebApp = window.Telegram?.WebApp;
+  let lockedWidth = window.innerWidth;
+  let orientationTimer;
+
+  const readStableHeight = () => {
+    const telegramStableHeight = Number(telegramWebApp?.viewportStableHeight);
+
+    if (Number.isFinite(telegramStableHeight) && telegramStableHeight > 0) {
+      return telegramStableHeight;
+    }
+
+    return document.documentElement.clientHeight || window.innerHeight;
   };
 
-  document.documentElement.classList.add('telegram-webview');
-  setTelegramHeight();
+  const lockTelegramHeight = () => {
+    const height = Math.round(readStableHeight());
 
-  window.addEventListener('orientationchange', () => {
-    window.setTimeout(setTelegramHeight, 250);
+    if (height > 0) {
+      root.style.setProperty('--app-height', `${height}px`);
+      root.style.setProperty('--telegram-locked-height', `${height}px`);
+    }
+
+    lockedWidth = window.innerWidth;
+  };
+
+  const relockAfterOrientationChange = () => {
+    window.clearTimeout(orientationTimer);
+    orientationTimer = window.setTimeout(lockTelegramHeight, 350);
+  };
+
+  rememberTelegramSession();
+  root.classList.add('telegram-webview');
+  lockTelegramHeight();
+
+  window.addEventListener('orientationchange', relockAfterOrientationChange);
+  window.addEventListener('resize', () => {
+    const widthChanged = Math.abs(window.innerWidth - lockedWidth) > 80;
+
+    if (widthChanged) relockAfterOrientationChange();
   });
 }
 
