@@ -99,8 +99,8 @@ select {
 h2,
 .eyebrow {
   margin: 0 0 14px;
-  font-family: "Poiret One", "Trebuchet MS", sans-serif;
-  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-family: "Oranienbaum", Georgia, serif;
+  font-size: clamp(2.25rem, 9cqw, 2.75rem);
   font-weight: 400;
   line-height: 0.92;
   letter-spacing: 0;
@@ -110,20 +110,20 @@ h2,
 p {
   margin: 0 auto 12px;
   max-width: 24ch;
-  font-size: 0.88rem;
-  line-height: 1.4;
+  font-size: clamp(0.875rem, 3.2cqw, 0.95rem);
+  line-height: 1.5;
 }
 
 .script {
   font-family: "Marck Script", "Segoe Script", cursive;
-  font-size: 1.35rem;
-  line-height: 1.2;
+  font-size: clamp(1.4rem, 5.7cqw, 1.65rem);
+  line-height: 1.15;
 }
 
 .date {
-  font-family: "Jura", "Trebuchet MS", sans-serif;
-  font-weight: 300;
-  font-size: 1.15rem;
+  font-family: "Oranienbaum", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 4.4cqw, 1.25rem);
 }
 
 .date--large {
@@ -133,7 +133,7 @@ p {
 
 .muted {
   color: var(--ink-soft);
-  font-size: 0.76rem;
+  font-size: clamp(0.75rem, 2.8cqw, 0.82rem);
 }
 
 .label-frame {
@@ -200,9 +200,20 @@ p {
   border-radius: 999px;
   background: transparent;
   color: var(--ink);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.78rem;
+  font-weight: 500;
   cursor: default;
+}
+
+.decorative-button[href],
+.decorative-button:not([aria-disabled]) {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.decorative-button:disabled {
+  opacity: 0.55;
+  cursor: wait;
 }
 
 .lemon {
@@ -336,7 +347,7 @@ p {
 }
 
 .intro-card .eyebrow {
-  margin-bottom: 2cqw;
+  margin-bottom: 6cqw;
   font-size: clamp(2.5rem, 12cqw, 3.4rem);
   line-height: 0.92;
 }
@@ -424,27 +435,34 @@ p {
   transform: rotate(-28deg);
 }
 
+.finally-text-group {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  margin-top: 58px;
+}
+
 .finally-copy {
   position: relative;
   z-index: 2;
   width: min(100%, 350px);
-  margin: 30px auto 0;
+  margin: 0 auto;
 }
 
 .finally-copy h2 {
-  margin-bottom: 14px;
+  margin-bottom: 18px;
   font-size: clamp(2.5rem, 10.6cqw, 3rem);
   line-height: 0.94;
   text-align: center;
 }
 
 .finally-copy p {
-  max-width: 30ch;
-  margin-right: 2%;
+  max-width: 25ch;
+  margin-right: auto;
   margin-left: auto;
-  font-size: clamp(1.035rem, 4.255cqw, 1.2075rem);
-  line-height: 1.45;
-  text-align: right;
+  font-size: clamp(0.95rem, 3.7cqw, 1.05rem);
+  line-height: 1.55;
+  text-align: center;
 }
 
 .finally-note,
@@ -456,10 +474,10 @@ p {
 .finally-note {
   width: 84%;
   max-width: 300px;
-  margin: 16px auto 0 6%;
-  font-size: clamp(1.035rem, 4.0825cqw, 1.15rem);
-  line-height: 1.5;
-  text-align: left;
+  margin: 18px auto 0;
+  font-size: clamp(0.95rem, 3.7cqw, 1.05rem);
+  line-height: 1.55;
+  text-align: center;
 }
 
 .finally-note span {
@@ -468,17 +486,17 @@ p {
 }
 
 .finally-note span + span {
-  margin-left: 18%;
+  margin-left: 0;
 }
 
 .finally-signature {
   width: 100%;
   max-width: 360px;
-  margin: 3px 5% 0 auto;
+  margin: 10px auto 0;
   font-family: "Marck Script", "Segoe Script", cursive;
-  font-size: clamp(2.325rem, 10.2cqw, 2.85rem);
+  font-size: clamp(2.15rem, 9.2cqw, 2.6rem);
   white-space: nowrap;
-  text-align: right;
+  text-align: center;
 }
 
 .finally-asset {
@@ -491,8 +509,8 @@ p {
 }
 
 .finally-asset--bow {
-  width: min(36.4cqw, 165px);
-  margin: -8px auto -4px;
+  width: min(27cqw, 122px);
+  margin: 8px auto -4px;
 }
 
 .finally-asset--divider {
@@ -520,14 +538,14 @@ p {
 }
 
 .finally-asset--rings {
-  right: 0;
-  bottom: 14%;
+  right: 5%;
+  bottom: 54%;
   width: min(30cqw, 135px);
   transform: rotate(8deg);
 }
 
 .finally-asset--wedge {
-  right: 4%;
+  right: 1%;
   bottom: -6%;
   width: min(38cqw, 171px);
   transform: rotate(-16deg);
@@ -564,12 +582,14 @@ p {
 
 .reason-content h2 {
   margin-bottom: 4cqw;
-  font-size: clamp(1.9rem, 8.5cqw, 2.4rem);
+  font-size: clamp(2.15rem, 8.8cqw, 2.5rem);
+  font-weight: 400;
 }
 
 .reason-content p {
   max-width: none;
-  font-size: clamp(0.7rem, 2.7cqw, 0.82rem);
+  font-size: clamp(0.875rem, 3.2cqw, 0.95rem);
+  font-weight: 500;
   line-height: 1.45;
 }
 
@@ -577,6 +597,7 @@ p {
   margin-top: 4cqw;
   margin-bottom: 1cqw;
   font-size: clamp(1.55rem, 7cqw, 1.95rem);
+  font-weight: 600;
 }
 
 .reason-table {
@@ -625,7 +646,7 @@ p {
 
 .place-panel {
   position: absolute;
-  top: 17cqw;
+  top: 20cqw;
   left: 50%;
   z-index: 3;
   width: 66cqw;
@@ -634,21 +655,22 @@ p {
 
 .place-panel h2 {
   margin-bottom: 2.5cqw;
-  font-size: clamp(1.9rem, 8.5cqw, 2.4rem);
+  font-size: clamp(2.15rem, 8.8cqw, 2.5rem);
 }
 
 .place-panel p {
   max-width: none;
-  font-size: clamp(0.7rem, 2.7cqw, 0.82rem);
+  font-size: clamp(0.85rem, 3.1cqw, 0.92rem);
 }
 
-.venue-name {
+.place-panel .venue-name {
   margin-bottom: 10px;
+  font-size: clamp(2.125rem, 7.75cqw, 2.3rem);
 }
 
 .timeline-panel {
   position: absolute;
-  top: 82cqw;
+  top: 70cqw;
   left: 50%;
   z-index: 2;
   width: 58cqw;
@@ -662,7 +684,7 @@ p {
 
 .timeline-panel h2 {
   margin-bottom: 4cqw;
-  font-size: clamp(1.95rem, 8.5cqw, 2.4rem);
+  font-size: clamp(2.15rem, 8.8cqw, 2.5rem);
 }
 
 .timeline-list {
@@ -679,18 +701,18 @@ p {
 }
 
 .timeline-list strong {
-  font-family: "Jura", "Trebuchet MS", sans-serif;
-  font-size: clamp(1.1rem, 4.8cqw, 1.35rem);
-  font-weight: 300;
+  font-family: "Oranienbaum", Georgia, serif;
+  font-size: clamp(1.2rem, 4.8cqw, 1.4rem);
+  font-weight: 400;
 }
 
 .timeline-list span {
-  font-size: clamp(0.68rem, 2.5cqw, 0.75rem);
-  line-height: 1.3;
+  font-size: clamp(0.78rem, 2.8cqw, 0.86rem);
+  line-height: 1.35;
 }
 
 .dress-card {
-  min-height: var(--app-height);
+  min-height: 0;
   padding: 70px 22px 76px;
   background:
     linear-gradient(rgba(255, 225, 34, 0.14) 50%, transparent 50%) 0 0 / 34px 34px,
@@ -715,7 +737,8 @@ p {
 
 .dress-panel p {
   max-width: 31ch;
-  font-size: 0.82rem;
+  font-size: clamp(0.875rem, 3.1cqw, 0.94rem);
+  line-height: 1.5;
 }
 
 .dress-asset {
@@ -729,7 +752,7 @@ p {
 
 .dress-asset--female {
   left: -4px;
-  bottom: 48px;
+  bottom: -40px;
   width: 181px;
   height: auto;
   transform: rotate(-2deg);
@@ -737,8 +760,8 @@ p {
 
 .dress-asset--male {
   right: 18px;
-  bottom: 48px;
-  width: 135px;
+  bottom: -10px;
+  width: 125px;
   height: auto;
   transform: rotate(2deg);
 }
@@ -780,15 +803,197 @@ p {
   max-width: 270px;
 }
 
-.form-lemon {
-  right: -22px;
-  top: 52px;
+.questionnaire-modal-guests {
+  max-width: 100%;
+  font-family: "Oranienbaum", Georgia, serif;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
-.form-slice {
-  left: -22px;
-  bottom: 18%;
-  width: 78px;
+.questionnaire-asset {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.questionnaire-asset--lemon {
+  top: -34px;
+  right: -42px;
+  width: 164px;
+  transform: rotate(10deg);
+}
+
+.questionnaire-asset--wedge {
+  top: 42px;
+  left: -40px;
+  width: 126px;
+  transform: rotate(-16deg);
+}
+
+.questionnaire-asset--toast {
+  bottom: 0;
+  left: -34px;
+  width: 154px;
+  transform: rotate(-5deg);
+}
+
+.chat-telegram-asset {
+  position: absolute;
+  right: -28px;
+  bottom: 20px;
+  z-index: 3;
+  display: block;
+  width: 158px;
+  height: auto;
+  transform: rotate(4deg);
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.questionnaire-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: transparent;
+}
+
+.questionnaire-dialog {
+  position: relative;
+  width: min(100%, 410px);
+  max-height: calc(100lvh - 24px);
+  overflow: hidden;
+  padding: 18px;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  outline: 4px solid rgba(255, 225, 34, 0.86);
+  outline-offset: -10px;
+  background: var(--paper);
+  box-shadow: 0 18px 60px rgba(12, 43, 82, 0.35);
+  color: var(--ink);
+}
+
+.questionnaire-scroll {
+  max-height: calc(100lvh - 66px);
+  overflow-y: auto;
+  padding: 26px 16px 18px;
+  border-radius: 4px;
+  background: var(--paper);
+  scrollbar-width: thin;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+}
+
+.questionnaire-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.questionnaire-form h2,
+.questionnaire-success h2 {
+  margin: 4px 38px 28px;
+  font-size: 2.6rem;
+  text-align: center;
+}
+
+.questionnaire-modal-guests {
+  margin: -18px auto 26px;
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+.questionnaire-form fieldset {
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+  text-align: left;
+}
+
+.questionnaire-form legend {
+  width: 100%;
+  margin-bottom: 14px;
+  font-family: "Oranienbaum", Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.questionnaire-form label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 11px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.questionnaire-form input {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--ink);
+}
+
+.questionnaire-hint,
+.questionnaire-note {
+  max-width: none;
+  text-align: left;
+}
+
+.questionnaire-hint {
+  margin: -6px 0 14px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+}
+
+.questionnaire-note {
+  margin: 16px 0 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.questionnaire-submit {
+  display: flex;
+  width: min(100%, 220px);
+  margin-top: 4px;
+}
+
+.questionnaire-error {
+  max-width: none;
+  margin: 0 0 14px;
+  color: #9f3030;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.questionnaire-success {
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
 }
 
 .contact-card,
@@ -796,12 +1001,30 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: var(--app-height);
-  padding: 74px 26px 84px;
+  padding: 74px 26px 26px;
 }
 
-.contact-card .script {
+.contact-card {
+  min-height: 0;
+}
+
+.finale-card {
+  container-type: size;
+  height: var(--app-height);
+  min-height: 0;
+  max-height: var(--app-height);
+  justify-content: flex-start;
+  padding-top: 24px;
+  padding-bottom: 8px;
+}
+
+.contact-script {
   margin-top: 8px;
+  font-family: "Oranienbaum", Georgia, serif;
+}
+
+.finale-card h2 {
+  margin-top: 12px;
 }
 
 .dessert-assets {
@@ -845,32 +1068,29 @@ p {
 
 .signature {
   font-family: "Marck Script", "Segoe Script", cursive;
-  font-size: 1.08rem;
+  font-size: clamp(1.68rem, 6.84cqw, 1.98rem);
 }
 
 .finale-photo {
   position: relative;
-  width: min(246px, 86%);
-  margin: 18px auto 0;
+  width: 112cqw;
+  max-width: none;
+  margin: 8px 0 0 calc(50% - 56cqw);
   aspect-ratio: 0.62;
 }
 
-.photo-placeholder {
+.couple-photo {
   position: absolute;
   left: 50%;
   top: 11%;
   z-index: 1;
-  display: grid;
-  place-items: center;
+  display: block;
   width: 62%;
   height: 64%;
   transform: translateX(-50%);
   border-radius: 50%;
-  background:
-    linear-gradient(135deg, rgba(255, 225, 34, 0.14), rgba(40, 96, 159, 0.08)),
-    var(--paper);
-  color: var(--ink-soft);
-  font-weight: 800;
+  object-fit: cover;
+  object-position: center 58%;
 }
 
 .finale-photo-frame {
@@ -885,6 +1105,8 @@ p {
 }
 
 @media (max-width: 860px) {
+  html,
+  body,
   .page {
     background: var(--paper);
   }
@@ -896,11 +1118,6 @@ p {
 }
 
 @media (max-width: 420px) {
-  h2,
-  .eyebrow {
-    font-size: 2.05rem;
-  }
-
   .label-frame {
     padding-left: 12px;
     padding-right: 12px;

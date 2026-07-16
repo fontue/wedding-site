@@ -28,8 +28,7 @@ if (isTelegramWebView()) {
 
 const loadFonts = () =>
   Promise.allSettled([
-    document.fonts.load('400 16px "Poiret One"', 'Свадебное приглашение'),
-    document.fonts.load('300 16px "Jura"', 'Тайминг'),
+    document.fonts.load('400 16px "Oranienbaum"', 'Свадебное приглашение'),
     document.fonts.load('400 16px "Marck Script"', 'Иван и Мария'),
     document.fonts.load('400 16px "Montserrat"', 'Основной текст'),
     document.fonts.load('500 16px "Montserrat"', 'Основной текст'),
