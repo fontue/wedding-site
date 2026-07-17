@@ -27,6 +27,48 @@ body {
   min-width: 320px;
 }
 
+html.slider-animating {
+  overscroll-behavior-y: none;
+}
+
+html.virtual-slider-active,
+html.virtual-slider-active body {
+  height: var(--virtual-viewport-height);
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+html.virtual-slider-active .page {
+  height: var(--virtual-viewport-height);
+  min-height: 0;
+  overflow: hidden;
+}
+
+html.virtual-slider-active .invitation-flow {
+  margin-top: 0;
+  will-change: transform;
+}
+
+html.virtual-slider-active .slider-section,
+html.virtual-slider-active .slider-free-section,
+html.virtual-slider-active .slider-overflow-section {
+  height: var(--virtual-viewport-height);
+  min-height: var(--virtual-viewport-height);
+  max-height: var(--virtual-viewport-height);
+}
+
+html.virtual-slider-active .slider-overflow-section {
+  z-index: 2;
+  overflow: visible;
+}
+
+html.virtual-slider-active .slider-free-section {
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
 button,
 input,
 textarea,
@@ -397,6 +439,8 @@ p {
 }
 
 .finally-card {
+  container-name: finally;
+  container-type: size;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -438,6 +482,7 @@ p {
 .finally-text-group {
   position: relative;
   z-index: 2;
+  flex: 0 0 auto;
   width: 100%;
   margin-top: 58px;
 }
@@ -509,11 +554,12 @@ p {
 }
 
 .finally-asset--bow {
-  width: min(27cqw, 122px);
+  width: min(32.4cqw, 146px);
   margin: 8px auto -4px;
 }
 
 .finally-asset--divider {
+  flex: 0 0 auto;
   width: min(83.2cqw, 374px);
   max-width: none;
   margin: -14.4cqw auto -17.6cqw;
@@ -522,8 +568,9 @@ p {
 .finally-assets-bottom {
   position: relative;
   z-index: 2;
-  width: min(88cqw, 396px);
-  height: min(55cqw, 248px);
+  flex: 0 0 min(66cqw, 297px);
+  width: min(100cqw, 450px);
+  height: min(66cqw, 297px);
   margin: 10px auto 0;
 }
 
@@ -534,21 +581,67 @@ p {
 .finally-asset--toast {
   left: -3%;
   bottom: 0;
-  width: min(62cqw, 279px);
+  width: min(74.4cqw, 335px);
 }
 
 .finally-asset--rings {
   right: 5%;
   bottom: 54%;
-  width: min(30cqw, 135px);
+  width: min(36cqw, 162px);
   transform: rotate(8deg);
 }
 
 .finally-asset--wedge {
   right: 1%;
   bottom: -6%;
-  width: min(38cqw, 171px);
+  width: min(45.6cqw, 205px);
   transform: rotate(-16deg);
+}
+
+@container finally (max-height: 760px) {
+  .finally-asset--divider {
+    width: min(72cqw, 324px);
+    margin-top: -12cqw;
+    margin-bottom: -15cqw;
+  }
+
+  .finally-text-group {
+    margin-top: 30px;
+  }
+
+  .finally-asset--bow {
+    width: min(26.4cqw, 119px);
+  }
+
+  .finally-note {
+    margin-top: 10px;
+  }
+
+  .finally-assets-bottom {
+    flex-basis: min(51.6cqw, 232px);
+    width: min(91.2cqw, 410px);
+    height: min(51.6cqw, 232px);
+    margin-top: 4px;
+  }
+
+  .finally-asset--toast {
+    width: min(58.8cqw, 265px);
+  }
+
+  .finally-asset--rings {
+    width: min(28.8cqw, 130px);
+  }
+
+  .finally-asset--wedge {
+    width: min(36cqw, 162px);
+  }
+}
+
+@media (max-height: 760px) {
+  .finally-card {
+    padding-top: 40px;
+    padding-bottom: 30px;
+  }
 }
 
 .reason-card {
@@ -559,10 +652,13 @@ p {
 
 .reason-background {
   position: absolute;
-  inset: 0;
+  top: -84px;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 1;
   width: 100%;
-  height: 100%;
+  height: calc(100% + 84px);
   object-fit: cover;
   object-position: center top;
   pointer-events: none;
@@ -577,7 +673,7 @@ p {
   max-width: none;
   margin: 0;
   padding: 0;
-  transform: translateX(-50%);
+  transform: translate(-50%, -84px);
 }
 
 .reason-content h2 {
@@ -602,7 +698,7 @@ p {
 
 .reason-table {
   display: block;
-  width: min(62cqw, 280px);
+  width: min(57cqw, 280px);
   height: auto;
   margin: 4px auto 0;
   object-fit: contain;
@@ -713,7 +809,7 @@ p {
 
 .dress-card {
   min-height: 0;
-  padding: 70px 22px 76px;
+  padding: 20px 22px 76px;
   background:
     linear-gradient(rgba(255, 225, 34, 0.14) 50%, transparent 50%) 0 0 / 34px 34px,
     linear-gradient(90deg, rgba(40, 96, 159, 0.06) 50%, transparent 50%) 0 0 / 34px 34px,
@@ -725,17 +821,21 @@ p {
   z-index: 2;
   max-width: 326px;
   margin: 0 auto;
-  padding: 30px 22px 140px;
+  padding: 30px 22px;
   border: 4px solid var(--ink);
   border-radius: 34px;
   background: rgba(255, 254, 244, 0.92);
 }
 
 .dress-panel h2 {
+  position: relative;
+  z-index: 4;
   margin-bottom: 18px;
 }
 
 .dress-panel p {
+  position: relative;
+  z-index: 4;
   max-width: 31ch;
   font-size: clamp(0.875rem, 3.1cqw, 0.94rem);
   line-height: 1.5;
@@ -751,22 +851,24 @@ p {
 }
 
 .dress-asset--female {
-  left: -4px;
-  bottom: -40px;
+  left: -58px;
+  bottom: -180px;
   width: 181px;
   height: auto;
   transform: rotate(-2deg);
 }
 
 .dress-asset--male {
-  right: 18px;
-  bottom: -10px;
+  right: -26px;
+  bottom: -170px;
   width: 125px;
   height: auto;
   transform: rotate(2deg);
 }
 
 .dress-palette {
+  position: relative;
+  z-index: 4;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -820,7 +922,7 @@ p {
 }
 
 .questionnaire-asset--lemon {
-  top: -34px;
+  top: 32px;
   right: -42px;
   width: 164px;
   transform: rotate(10deg);
@@ -1001,7 +1103,7 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 74px 26px 26px;
+  padding: 54px 26px 26px;
 }
 
 .contact-card {
@@ -1073,10 +1175,13 @@ p {
 
 .finale-photo {
   position: relative;
-  width: 112cqw;
+  left: 50%;
+  width: min(112cqw, calc((100cqh - 132px) * 0.62));
   max-width: none;
-  margin: 8px 0 0 calc(50% - 56cqw);
+  margin: 8px 0 0;
   aspect-ratio: 0.62;
+  flex: 0 0 auto;
+  transform: translateX(-50%);
 }
 
 .couple-photo {

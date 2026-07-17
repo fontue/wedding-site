@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import introBackground from './assets/intro-background.png';
 import chatTelegramPlane from './assets/chat-telegram-plane.png';
 import couplePhoto from './assets/couple-photo.jpg';
@@ -17,6 +17,7 @@ import placeLemon from './assets/place-lemon.png';
 import placeTimelineBackground from './assets/place-timeline-background.png';
 import placeTable from './assets/place-table.png';
 import reasonBackground from './assets/reason-background.png';
+import { initSectionSlider } from './sectionSlider.js';
 
 const invitation = {
   couple: 'Даниил и Александра',
@@ -117,7 +118,7 @@ function Shell({ className = '', pattern = '', children }) {
 
 function IntroCard() {
   return (
-    <Shell className="intro-card">
+    <Shell className="intro-card slider-section">
       <img className="intro-background" src={introBackground} alt="" aria-hidden="true" />
       <div className="label-frame label-frame--large">
         <p className="eyebrow">Wedding</p>
@@ -135,7 +136,7 @@ function IntroCard() {
 
 function FinallyCard() {
   return (
-    <Shell className="finally-card">
+    <Shell className="finally-card slider-section">
       <img
         className="finally-lemon finally-lemon--top"
         src={placeLemon}
@@ -188,7 +189,7 @@ function FinallyCard() {
 
 function ReasonCard() {
   return (
-    <Shell className="reason-card">
+    <Shell className="reason-card slider-section">
       <img className="reason-background" src={reasonBackground} alt="" aria-hidden="true" />
       <div className="reason-content">
         <h2>ПОЭТОМУ...</h2>
@@ -206,7 +207,7 @@ function ReasonCard() {
 
 function PlaceTimelineCard() {
   return (
-    <Shell className="place-timeline-card">
+    <Shell className="place-timeline-card slider-section">
       <img
         className="place-timeline-background"
         src={placeTimelineBackground}
@@ -246,9 +247,7 @@ function DressCodeCard() {
   ];
 
   return (
-    <Shell className="dress-card">
-      <img className="dress-asset dress-asset--female" src={dressFemale} alt="" aria-hidden="true" />
-      <img className="dress-asset dress-asset--male" src={dressMale} alt="" aria-hidden="true" />
+    <Shell className="dress-card slider-overflow-section">
       <div className="dress-panel">
         <h2>Dress Code</h2>
         <p>
@@ -275,6 +274,8 @@ function DressCodeCard() {
           красного и полностью черного цвета, чтобы сохранить гармонию
           оформления и фотографий.
         </p>
+        <img className="dress-asset dress-asset--female" src={dressFemale} alt="" aria-hidden="true" />
+        <img className="dress-asset dress-asset--male" src={dressMale} alt="" aria-hidden="true" />
       </div>
     </Shell>
   );
@@ -282,7 +283,7 @@ function DressCodeCard() {
 
 function QuestionnaireCard({ onOpenQuestionnaire }) {
   return (
-    <Shell className="form-card questionnaire-card">
+    <Shell className="form-card questionnaire-card slider-section">
       <img
         className="questionnaire-asset questionnaire-asset--lemon"
         src={placeLemon}
@@ -341,10 +342,12 @@ function QuestionnaireModal({ invitedGuests, onClose }) {
     };
 
     document.body.style.overflow = 'hidden';
+    document.documentElement.classList.add('questionnaire-open');
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
       document.body.style.overflow = previousOverflow;
+      document.documentElement.classList.remove('questionnaire-open');
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, [onClose]);
@@ -449,7 +452,7 @@ function QuestionnaireModal({ invitedGuests, onClose }) {
 
 function ContactCard() {
   return (
-    <Shell className="contact-card">
+    <Shell className="contact-card slider-auto-section">
       <p>
         Если вы подготовили для нас сюрприз или творческий подарок, не забудьте
         предупредить нашего свадебного ведущего.
@@ -470,7 +473,7 @@ function ContactCard() {
 
 function FinaleCard() {
   return (
-    <Shell className="finale-card">
+    <Shell className="finale-card slider-section">
       <h2>Ждем вас!</h2>
       <p className="signature">с любовью, {invitation.couple}</p>
       <div className="finale-photo" aria-label="Место для фотографии пары">
@@ -484,6 +487,8 @@ function FinaleCard() {
 function App() {
   const [isQuestionnaireOpen, setIsQuestionnaireOpen] = useState(false);
   const invitedGuests = getInvitedGuests();
+
+  useLayoutEffect(() => initSectionSlider({ duration: 950 }), []);
 
   return (
     <>
