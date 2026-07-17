@@ -75,11 +75,24 @@ if (isTelegramWebView()) {
     return height;
   };
 
+  const readDeviceScreenHeight = () => {
+    const screenWidth = Number(window.screen?.width) || 0;
+    const screenHeight = Number(window.screen?.height) || 0;
+    const availableHeight = Number(window.screen?.availHeight) || 0;
+    const isLandscape = window.matchMedia('(orientation: landscape)').matches;
+    const orientedScreenHeight = isLandscape
+      ? Math.min(screenWidth, screenHeight)
+      : Math.max(screenWidth, screenHeight);
+
+    return Math.max(availableHeight, orientedScreenHeight);
+  };
+
   const readStableHeight = () => {
     const telegramStableHeight = Number(telegramWebApp?.viewportStableHeight);
     const candidates = [
       telegramStableHeight,
       readLargeViewportHeight(),
+      readDeviceScreenHeight(),
       document.documentElement.clientHeight,
       window.innerHeight,
     ].filter((height) => Number.isFinite(height) && height > 0);
